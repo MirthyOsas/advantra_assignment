@@ -17,7 +17,7 @@ def register(email:str, name:str, password:str) -> dict:
         return {"status": "error", "message": "Email must contain @"}
     #password must be at least 8 characters long and contain digit
     if len(password) < 8:
-        return ##********UPDATE_PASSWORD FUNCTION*******##
+        return {"status": "error", "message": "Password must be at least 8 characters"}
     else:
         for char in password:
             if char.isdigit() == True:
@@ -92,4 +92,5 @@ def update_password(user_id: int, old_password:str, new_password: str):
                     return {"status": "error", "message": "Password must contain digits"}
     else:
         return {"status": "error", "message": "Incorrect ID or old password"}
+
 #print(update_password(id, old_passwd, new_passwd))
