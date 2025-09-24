@@ -9,7 +9,6 @@
 
 
 ##*******REGISTER FUNCTION*******##
-next_user_id = 1 
 def register(email:str, name:str, password:str) -> dict:
     global next_user_id, users
     #email must contain @
@@ -33,7 +32,7 @@ def register(email:str, name:str, password:str) -> dict:
         users[new_user_id] = {"email": email, "name": name, "password": password, "is_admin": False}
         #print(f"status: success, message: user registered successfully, user_id: {user_id}")
         print(users)
-        next_user_id += 1
+        next_user_id = len(users) + 1 #check for the current number of users in the register, add one to it and assign the value as id to new user
         return {"status": "success", "message": "User registered successfully", "user_id": new_user_id}
 #print(register(email, name, password))
 
@@ -94,3 +93,4 @@ def update_password(user_id: int, old_password:str, new_password: str):
         return {"status": "error", "message": "Incorrect ID or old password"}
 
 #print(update_password(id, old_passwd, new_passwd))
+
